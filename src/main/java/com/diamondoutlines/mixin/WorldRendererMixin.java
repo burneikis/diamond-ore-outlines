@@ -4,16 +4,21 @@ import com.diamondoutlines.DiamondOreOutlinesClient;
 import com.diamondoutlines.renderer.CustomBlockOutlineRenderer;
 import net.minecraft.client.render.BufferBuilderStorage;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.Frustum;
 import net.minecraft.client.render.OutlineVertexConsumerProvider;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.world.ClientWorld;
+import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Mixin(WorldRenderer.class)
 public class WorldRendererMixin {
@@ -52,6 +57,25 @@ public class WorldRendererMixin {
                 this.world,
                 client.getDiamondOrePositions()
             );
+        }
+    }
+    
+    // Force getEntitiesToRender to return true so outline pass runs
+    @Inject(
+        method = "getEntitiesToRender", 
+        at = @At("RETURN"), 
+        cancellable = true
+    )
+    private void forceEntityOutlineReturn(
+        Camera camera, 
+        Frustum frustum, 
+        List<Entity> output,
+        CallbackInfoReturnable<Boolean> cir
+    ) {
+        // Force return true when our mod is active to ensure outline pass runs
+        DiamondOreOutlinesClient client = DiamondOreOutlinesClient.getInstance();
+        if (client != null && client.isEnabled() && !client.getDiamondOrePositions().isEmpty()) {
+            cir.setReturnValue(true);
         }
     }
 }
