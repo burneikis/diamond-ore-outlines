@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "diamond-ore-outlines",
+	"version": "${version}",
+	"name": "Diamond Ore Outlines",
+	"description": "Highlights diamond ore blocks with glowing outlines using direct render pipeline injection",
+	"authors": [
+		"DiamondOutlines"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "MIT",
+	"icon": "assets/diamond-ore-outlines/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.diamondoutlines.DiamondOreOutlinesClient"
+		]
+	},
+	"mixins": [
+		"diamond-ore-outlines.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.5",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+	}
+}

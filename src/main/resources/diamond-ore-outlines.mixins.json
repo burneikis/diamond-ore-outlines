@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.diamondoutlines.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"refmap": "diamond-ore-outlines.refmap.json",
+	"client": [
+		"WorldRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
